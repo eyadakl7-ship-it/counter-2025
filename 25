@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عدّاد من 1 يناير 2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f4f6;
+      --card: rgba(255, 255, 255, 0.72);
+      --text: #141418;
+      --muted: #5a5a66;
+      --border: rgba(0, 0, 0, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0c10;
+        --card: rgba(20, 20, 28, 0.72);
+        --text: #f5f5f7;
+        --muted: #a1a1b0;
+        --border: rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    #bg {
+      position: fixed;
+      inset: -12%;
+      z-index: -1;
+      background: radial-gradient(circle at 25% 25%, rgba(120, 120, 140, 0.28), transparent 55%),
+                  radial-gradient(circle at 75% 75%, rgba(70, 70, 90, 0.25), transparent 60%);
+      filter: blur(42px);
+      animation: mirage 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes mirage {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1.02); }
+      100% { transform: translate3d(2%, 1.5%, 0) scale(1.08); }
+    }
+
+    .card {
+      width: min(720px, 100%);
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    h1 {
+      font-family: 'Reem Kufi', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .days {
+      font-size: clamp(3.2rem, 11vw, 6.2rem);
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+
+    .days-label {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .grid > div {
+      background: rgba(127, 127, 127, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 10px;
+    }
+
+    .grid b {
+      display: block;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grid span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--text);
+      color: var(--bg);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .track-link {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+
+    .player-wrap {
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="bg"></div>
+
+  <main class="card">
+    <h1>منذ 1 يناير 2025</h1>
+    <p class="subtitle">تحديث لحظي للوقت المنقضي</p>
+
+    <div class="days" id="totalDays">0</div>
+    <div class="days-label">يومًا إجماليًا</div>
+
+    <section class="grid" aria-label="تفاصيل المدة">
+      <div><b id="years">0</b><span>سنوات</span></div>
+      <div><b id="months">0</b><span>أشهر</span></div>
+      <div><b id="remDays">0</b><span>أيام</span></div>
+      <div><b id="hours">00</b><span>ساعات</span></div>
+      <div><b id="minutes">00</b><span>دقائق</span></div>
+      <div><b id="seconds">00</b><span>ثوانٍ</span></div>
+    </section>
+
+    <div class="audio-bar">
+      <button id="toggleAudio" type="button">تشغيل الأغنية من الثانية 30</button>
+      <a class="track-link" href="http://www.youtube.com/watch?v=mEviLg29I1E" target="_blank" rel="noopener noreferrer">
+        Everything is romantic (Alina Kay TikTok Remix)
+      </a>
+    </div>
+
+    <div class="player-wrap">
+      <div id="ytPlayer"></div>
+    </div>
+  </main>
+
+  <script>
+    const start = new Date(2025, 0, 1, 0, 0, 0);
+    const totalDaysEl = document.getElementById('totalDays');
+    const yearsEl = document.getElementById('years');
+    const monthsEl = document.getElementById('months');
+    const remDaysEl = document.getElementById('remDays');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    function updateCounter() {
+      const now = new Date();
+      const diffMs = Math.max(0, now - start);
+      const totalDays = Math.floor(diffMs / 86400000);
+
+      let years = now.getFullYear() - start.getFullYear();
+      let months = now.getMonth() - start.getMonth();
+      let days = now.getDate() - start.getDate();
+
+      if (days < 0) {
+        months--;
+        const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthDays;
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      totalDaysEl.textContent = totalDays.toLocaleString('ar-EG');
+      yearsEl.textContent = years;
+      monthsEl.textContent = months;
+      remDaysEl.textContent = days;
+      hoursEl.textContent = String(now.getHours()).padStart(2, '0');
+      minutesEl.textContent = String(now.getMinutes()).padStart(2, '0');
+      secondsEl.textContent = String(now.getSeconds()).padStart(2, '0');
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // مشغّل يوتيوب يبدأ من الثانية 30
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+
+    let player = null;
+    let isPlaying = false;
+    let startedFrom30 = false;
+    const btn = document.getElementById('toggleAudio');
+
+    window.onYouTubeIframeAPIReady = function () {
+      player = new YT.Player('ytPlayer', {
+        videoId: 'mEviLg29I1E',
+        playerVars: {
+          start: 30,
+          autoplay: 0,
+          rel: 0
+        },
+        events: {
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              btn.textContent = 'إيقاف الأغنية';
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              isPlaying = false;
+              btn.textContent = 'تشغيل الأغنية من الثانية 30';
+            }
+          }
+        }
+      });
+    };
+
+    function playFrom30() {
+      if (!player || typeof player.playVideo !== 'function') return;
+      if (!startedFrom30) {
+        player.seekTo(30, true);
+        startedFrom30 = true;
+      }
+      player.playVideo();
+    }
+
+    btn.addEventListener('click', () => {
+      if (!player || typeof player.playVideo !== 'function') return;
+      if (isPlaying) {
+        player.pauseVideo();
+      } else {
+        playFrom30();
+      }
+    });
+
+    document.addEventListener('pointerdown', () => {
+      if (!startedFrom30 && player && typeof player.playVideo === 'function') {
+        playFrom30();
+      }
+    }, { once: true });
+  </script>
+</body>
+</html>
